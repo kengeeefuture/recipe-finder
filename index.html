@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recipe Finder — discover, search and save delicious recipes and drinks from around the world.">
+  <title>Recipe Finder — Discover & Save Recipes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BD%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&display=swap" rel="stylesheet">
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="logo" data-view="home">🍽 Recipe Finder</div>
+    <ul class="nav-links">
+      <li><button class="nav-btn active" data-view="home">Home</button></li>
+      <li><button class="nav-btn" data-view="categories">Categories</button></li>
+      <li><button class="nav-btn" data-view="courses">Online Courses</button></li>
+      <li><button class="nav-btn" data-view="login">Login</button></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ================= HOME ================= -->
+    <div id="view-home" class="view active">
+
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <span class="eyebrow">✨ Taste the world · 2026</span>
+          <h1>Search Recipe</h1>
+          <p class="subtitle">Discover delicious meals from around the world, crafted just for your cravings.</p>
+          <div class="hero-search">
+            <input type="text" id="searchInput" placeholder="Search a recipe…  pizza, pasta, chicken" autocomplete="off">
+            <button class="pill-btn" id="searchBtn">🔍 Search</button>
+          </div>
+          <div class="hero-links">
+            <button class="text-link" id="ingredientLink">Search by ingredients <span>→</span></button>
+            <button class="text-link" id="surpriseLink">🎲 Surprise me</button>
+            <button class="text-link" id="favLink">♥ Favorites</button>
+          </div>
+        </div>
+        <div class="hero-scroll">Scroll to explore ⌄</div>
+      </section>
+
+      <!-- QUICK SEARCH RESULTS -->
+      <section class="results" id="results" hidden>
+        <h2 class="section-title">Search Results</h2>
+        <div id="recipeContainer" class="card-grid"></div>
+      </section>
+
+      <!-- EXPLORE BY CUISINE (promo) -->
+      <section class="cuisine-section">
+        <div class="cuisine-inner">
+          <div class="cuisine-text">
+            <span class="tag">🌍 Global flavours</span>
+            <h2 class="block-title">A world of taste in every dish</h2>
+            <p class="block-sub">From Italian classics to spicy Indian curries — pick a cuisine and let the journey begin.</p>
+            <button class="big-btn" id="exploreCuisineBtn">🌍 Explore by Cuisine</button>
+          </div>
+          <div class="cuisine-media">
+            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=80" alt="A spread of world cuisines">
+          </div>
+        </div>
+      </section>
+
+      <!-- TRENDING (photo background) -->
+      <section class="trending" id="trending">
+        <div class="trending-overlay"></div>
+        <h2 class="section-title light">Trending Recipes</h2>
+
+        <div class="trend-block">
+          <button class="cat-btn veg">🥗 Veg</button>
+          <div class="carousel-wrap">
+            <button class="arrow prev" aria-label="scroll left">‹</button>
+            <div class="carousel" id="vegCarousel"></div>
+            <button class="arrow next" aria-label="scroll right">›</button>
+          </div>
+        </div>
+
+        <div class="trend-block">
+          <button class="cat-btn nonveg">🍗 Non-Veg</button>
+          <div class="carousel-wrap">
+            <button class="arrow prev" aria-label="scroll left">‹</button>
+            <div class="carousel" id="nonvegCarousel"></div>
+            <button class="arrow next" aria-label="scroll right">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEEDBACK (small) -->
+      <section class="feedback-strip" id="feedback">
+        <p class="feedback-text">Enjoying Recipe Finder?
+          <button class="feedback-link" id="feedbackBtn">💬 Give feedback →</button>
+        </p>
+      </section>
+    </div>
+
+    <!-- ================= SEARCH BY INGREDIENTS ================= -->
+    <div id="view-ingredients" class="view">
+      <section class="page-head ing-head">
+        <div class="page-head-inner">
+          <span class="tag">🧺 Your kitchen</span>
+          <h1 class="page-title">Search by Ingredients</h1>
+          <p class="page-sub">Add what you have and we'll find recipes that match the most.</p>
+          <div class="ing-input-row">
+            <input type="text" id="ingInput" placeholder="Type an ingredient & press Enter…  e.g. chicken" autocomplete="off">
+            <button class="pill-btn" id="ingAddBtn">Add</button>
+          </div>
+          <div class="chips" id="ingChips"></div>
+          <button class="big-btn" id="ingFindBtn">🍳 Find Recipes</button>
+        </div>
+      </section>
+      <section class="page-body">
+        <div id="ingredientResults" class="card-grid"></div>
+      </section>
+    </div>
+
+    <!-- ================= EXPLORE BY CUISINE ================= -->
+    <div id="view-cuisine" class="view">
+      <section class="page-head cuisine-head">
+        <div class="page-head-inner">
+          <span class="tag">🌍 Cuisines</span>
+          <h1 class="page-title">Explore by Cuisine</h1>
+          <p class="page-sub">Pick a country and dive into its most loved dishes.</p>
+        </div>
+      </section>
+      <section class="page-body">
+        <div id="cuisineCards" class="cuisine-grid"></div>
+      </section>
+    </div>
+
+    <!-- ================= CUISINE DISHES ================= -->
+    <div id="view-cuisine-dishes" class="view">
+      <section class="page-head sub-head">
+        <div class="page-head-inner">
+          <button class="text-link dark" id="cuisineBack"><span>←</span> Back to cuisines</button>
+          <h1 class="page-title" id="cuisineTitle">Dishes</h1>
+          <div class="ing-input-row">
+            <input type="text" id="cuisineSearch" placeholder="Search within these dishes…" autocomplete="off">
+          </div>
+        </div>
+      </section>
+      <section class="page-body">
+        <div id="cuisineDishes" class="card-grid"></div>
+      </section>
+    </div>
+
+    <!-- ================= CATEGORIES ================= -->
+    <div id="view-categories" class="view">
+      <section class="page-head cat-head">
+        <div class="page-head-inner">
+          <span class="tag">🗂 Browse</span>
+          <h1 class="page-title">Categories</h1>
+          <p class="page-sub">Scroll through seafood, desserts, drinks and more.</p>
+        </div>
+      </section>
+      <section class="page-body">
+        <div id="categorySections"></div>
+      </section>
+    </div>
+
+    <!-- ================= FAVORITES ================= -->
+    <div id="view-favorites" class="view">
+      <section class="page-head">
+        <div class="page-head-inner">
+          <span class="tag">♥ Saved</span>
+          <h1 class="page-title">My Favorites</h1>
+          <p class="page-sub">Your saved recipes, all in one place.</p>
+        </div>
+      </section>
+      <section class="page-body">
+        <div id="favoritesGrid" class="card-grid"></div>
+      </section>
+    </div>
+
+    <!-- ================= ONLINE COURSES ================= -->
+    <div id="view-courses" class="view">
+      <section class="page-head">
+        <div class="page-head-inner">
+          <span class="tag">🎓 Learn to cook</span>
+          <h1 class="page-title">Online Courses</h1>
+          <p class="page-sub">Watch, learn and master new skills at your own pace.</p>
+        </div>
+      </section>
+      <section class="page-body">
+        <div id="coursesGrid" class="courses-grid"></div>
+      </section>
+    </div>
+
+    <!-- ================= LOGIN ================= -->
+    <div id="view-login" class="view">
+      <section class="login-wrap">
+        <form class="login-card" id="loginForm" novalidate>
+          <h1 class="page-title">Welcome back</h1>
+          <p class="page-sub">Log in to save your favourite recipes.</p>
+          <label class="field">Email
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+          </label>
+          <label class="field">Password
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+          </label>
+          <div class="login-row">
+            <label class="remember"><input type="checkbox" id="remember"> Remember me</label>
+            <button type="button" class="linkish">Forgot password?</button>
+          </div>
+          <button class="pill-btn wide" type="submit">Log in</button>
+          <p class="login-alt">New here? <button type="button" class="linkish" id="signupBtn">Create an account</button></p>
+          <p class="login-msg" id="loginMsg"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- ================= PLACEHOLDER (fallback) ================= -->
+    <div id="view-placeholder" class="view">
+      <section class="page-head">
+        <div class="page-head-inner">
+          <h1 class="page-title" id="placeholderTitle">Coming soon</h1>
+          <p class="page-sub" id="placeholderText">This page is under construction — check back soon!</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- RECIPE MODAL -->
+  <div class="modal" id="recipeModal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>🍽 Recipe Finder</h4>
+        <p>Delicious meals from around the world, just a search away.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>👩‍🍳 Kritika Goyal</p>
+        <p>📞 9351517126</p>
+        <p>✉️ kritika@abc.com</p>
+        <p>📍 123 XY Street, ABC City</p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <p>Instagram · @xy_recipes</p>
+        <p>Twitter · @abc_kitchen</p>
+        <p>YouTube · Recipe Finder XY</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Recipe Finder | Made by Kritika Goyal ❤️</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
